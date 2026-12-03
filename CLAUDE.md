@@ -14,6 +14,7 @@ This project is worked on in Claude Code cloud. The owner starts a session with 
 - 2026-09-25: rebuilt all pillar-1 inputs in cloud (new `src/fetch_bdata.py`), ana1.py reproduced RESULTS_pillar1_run1.txt exactly; ran S1v2 once: bat AUCw wOBA 0.333 / xwOBA 0.609 (p_BA .022, B vs 0.5 p .14), pit K−BB% 0.610 / CSW% 0.585 (p .63) → registered rule not met. Next: 2b, or task 1 once the season ends.
 - 2026-09-24 (session 2): season not over (9/23: 134–136 games). Froze S1v2 prereg + amendment 1 (md5 in MD5SUMS_prereg.txt), wrote and reviewed `src/s1v2.py`; not run on real data (feature files not rebuilt). Next: run S1v2 (task 2) or pillar-2 prereg (2b); final 2026 scoring once every team has 143 games.
 - 2026-11-23 (cloud): added "Evaluation practice (評価の作法, 2026-11 addition)" from Anthropic "Building strong safety evaluations" (owner: 「今後の評価の糧にしたい」); no other section changed. Same addition made in mlb-win-probability, npb-foreign-statcast, baseball-bayes, npb-prediction, mlb-data-pipeline, jev-baseball (mlb-pitch-forecast is not attached to this session).
+- 2026-12-03 (cloud, owner: 「各レポジトリ、非エンジニアでも分かるように…」): README に「ひと目でわかる」節（問い・分かったこと・用語の説明）、図 `docs/images/pillar1_error.png`（`docs/make_readme_figs.py` が `results/RESULTS_pillar1_run1.txt` の H1/H2/Y2–Y4/P2–P3 行を読んで描く、手入力の数値なし）、Mermaid の流れ図を追加。既存の結果の記述・凍結ファイルは変更なし。
 
 ## What this is
 Does MLB/AAA Statcast *process* data (xwOBA, whiff, chase, barrel, CSW%) predict a foreign player's first NPB season better than MLB *result* data (wOBA, K%, BB%, HR rate, K−BB%)? See `README.md` for current results.
