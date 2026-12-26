@@ -15,7 +15,7 @@
 
 *2016〜2025 年に来日した選手。棒が右に長いほど「平均値で予想」より当たっている。数値は `results/RESULTS_pillar1_run1.txt` から `docs/make_readme_figs.py` で描画（手入力なし）。出典：Baseball Savant（MLBAM）、npb.jp、baseball-data.com。*
 
-![2026 年に来日した選手の採点結果：打者は中身の指標がいちばん外れが小さく、投手は差がない](docs/images/final26.png)
+![2026 年に来日した選手の採点結果：打者は中身の指標がいちばん外れが小さく、投手では中身の指標が良いとは言えなかった](docs/images/final26.png)
 
 *2026 年の採点（右の列）と、2016〜2025 年の結果（左の列）。棒が短いほど当たっている。`docs/make_final26_fig.py` が結果ファイルから描画（手入力なし）。*
 
