@@ -4,7 +4,7 @@ Working rules for Claude Code (cloud or local). This file is the source of truth
 
 ## Session protocol (cloud)
 This project is worked on in Claude Code cloud. The owner starts a session with just 「続き」/「つづきから」.
-1. Read this file first. If the NPB 2026 regular season has not ended yet (check npb.jp standings: every team at 143 games), start from Next task 2; once it has ended, Next task 1 comes first.
+1. Read this file first, then take the first unfinished item of "Next tasks".
 2. Before ending, record what you did and what comes next **in this file** (update "Next task(s)" and add a dated line to "Progress log" below). This file is the only memory that survives between cloud sessions.
 3. Cloud can push only its session branch: open a PR to `main` and merge it yourself (own repo) so the next session sees the update. Report the merged commit.
 4. Write replies to the owner in Japanese (です/ます). Do not claim anything you did not run in this session.
@@ -15,6 +15,7 @@ This project is worked on in Claude Code cloud. The owner starts a session with 
 - 2026-09-24 (session 2): season not over (9/23: 134–136 games). Froze S1v2 prereg + amendment 1 (md5 in MD5SUMS_prereg.txt), wrote and reviewed `src/s1v2.py`; not run on real data (feature files not rebuilt). Next: run S1v2 (task 2) or pillar-2 prereg (2b); final 2026 scoring once every team has 143 games.
 - 2026-11-23 (cloud): added "Evaluation practice (評価の作法, 2026-11 addition)" from Anthropic "Building strong safety evaluations" (owner: 「今後の評価の糧にしたい」); no other section changed. Same addition made in mlb-win-probability, npb-foreign-statcast, baseball-bayes, npb-prediction, mlb-data-pipeline, jev-baseball (mlb-pitch-forecast is not attached to this session).
 - 2026-12-03 (cloud, owner: 「各レポジトリ、非エンジニアでも分かるように…」): README に「ひと目でわかる」節（問い・分かったこと・用語の説明）、図 `docs/images/pillar1_error.png`（`docs/make_readme_figs.py` が `results/RESULTS_pillar1_run1.txt` の H1/H2/Y2–Y4/P2–P3 行を読んで描く、手入力の数値なし）、Mermaid の流れ図を追加。既存の結果の記述・凍結ファイルは変更なし。
+- 2026-12-26 (cloud, owner: 「引き続き」): **2026 arrivals scored once** on the final npb.jp pages (sha256 in `results/final/sources.json`). Rules, script and hashes merged first (PR #6, `a9f58fa`) after an Opus review (nothing blocking; three registered statistics had been missing and were added). H1 batters n 6: C .0870 / A .0829 / B .0612, A−B +.0217 [+.0035, +.0384], p .004, met the registered rule; with 6 batters that rule is met too easily, not a confirmation (sign-flip p .063). H2 pitchers n 9: .0399 / .0378 / .0429, not supported. Layer 2 tests not due (fewer than 10). The per-player block was taken out of the committed `final26.json`. Next: 2b or 3, only with the owner's go-ahead.
 
 ## What this is
 Does MLB/AAA Statcast *process* data (xwOBA, whiff, chase, barrel, CSW%) predict a foreign player's first NPB season better than MLB *result* data (wOBA, K%, BB%, HR rate, K−BB%)? See `README.md` for current results.
@@ -36,10 +37,7 @@ Lessons taken from Anthropic, "Building strong safety evaluations" (2026-11-13),
 - **A surprising number is a harness suspect first** (name matching, innings notation, `*`/`+` marks): re-check the inputs before any reading.
 
 ## Next tasks (in order)
-1. **Final 2026 scoring (after the NPB 2026 regular season ends, early October).**
-   - Fetch the final npb.jp team pages (`https://npb.jp/bis/2026/stats/idb1_<team>.html`, `idp1_<team>.html`, 12 teams each) into `r26live/` (not committed).
-   - Run `src/interim26.py`'s rules unchanged: it expects `pred26_bat.csv`, `pred26_pit.csv`, `l2/pred26L2_*.csv` in the working directory — copy them from `results/` and `results/layer2/` into a scratch dir; the md5 asserts must pass. Change only input paths, never scoring logic.
-   - Commit the output under `results/final/` and update the README table (keep the interim table, label it as interim).
+1. **Final 2026 scoring: DONE 2026-12-26, never re-run** (`prereg/SCORING_2026.md`, `src/final26.py`, `results/final/`). The script refuses while `results/final/final26.json` exists; never delete it. Carry over to the 2027 cohort for the Layer 2 tests: AAA-only 2 batters / 4 pitchers, both-defined 6 batters / 9 pitchers (each test runs once, at 10).
 2. **S1 replacement: done** (2026-09-25, `results/RESULTS_S1v2_run1.txt`, null by the registered rule for both roles). Do not rerun.
    Cloud rebuild recipe (worked 2026-09-25, ~2.5 h mostly fetching; `pip install pyarrow "scikit-learn<1.10"`): Chadwick `people-{0..f}.csv` from raw.githubusercontent.com into `~/claude-scratch/npbid/`; in a scratch dir run `fetch_bdata.py`, `fetch_npb_pages.py` (~1 h), `link_foreign.py` (now 313 rows / 312 players vs original 312/311, Chadwick grew; no effect on entrants), `mkdir mlb; fetch_mlb.py` (653 files, ~1 h), then `ana1.py` with `PREREG_pillar1.md` copied in — its output must equal `results/RESULTS_pillar1_run1.txt` (it did). Network needs `huggingface.co` + `us.aws.cdn.hf.co`.
 2b. Pillar 2: form research questions that use only what NPB+ displays (pitch speed, spin rate, exit velocity, launch angle, etc.), built on MLB Statcast now so they transfer if NPB Hawk-Eye data is ever published. Write them as a pre-registration before any analysis. Do not propose scraping the NPB+ app.
