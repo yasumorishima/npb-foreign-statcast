@@ -1,0 +1,54 @@
+== interim26.py, unchanged, on the final pages ==
+parse checks ok: 226 hitters (SLG, OBP) and 283 pitchers (ERA) match the published rates
+league 2026 (to date): OPS 0.6791 (non-pitcher hitters 362), ERA 3.313; pitchers 385
+pillar1 (MLB only) bat Y1 {'n': 6, 'below_cut': 0, 'C': 0.087, 'A': 0.0829, 'B': 0.0612}
+pillar1 (MLB only) pit P1 {'n': 9, 'below_cut': 7, 'C': 0.0399, 'A': 0.0378, 'B': 0.0429}
+layer2 (MLB+AAA) bat Y1 {'n': 8, 'below_cut': 2, 'C': 0.1333, 'A': 0.1311, 'B': 0.1137}
+   aaa_only bat n 2 {'C': 0.2815, 'A': 0.2877, 'B': 0.2762}
+   mlb≥150  bat n 6 {'C': 0.0839, 'A': 0.0789, 'B': 0.0595}
+layer2 (MLB+AAA) pit P1 {'n': 13, 'below_cut': 8, 'C': 0.0341, 'A': 0.0334, 'B': 0.0351}
+   aaa_only pit n 4 {'C': 0.0208, 'A': 0.017, 'B': 0.0202}
+   mlb≥150  pit n 9 {'C': 0.04, 'A': 0.0407, 'B': 0.0417}
+
+Every p below except A_minus_B of the MLB-only primaries is unadjusted. League totals above are final, not to date.
+== MLB only (PREREG_pillar1 §7) ==
+bat Y1 entrants=6 n=6 C=0.0870 A=0.0829 B=0.0612 AB=0.0577
+   A_minus_B: +0.0217 [+0.0035, +0.0384] p=0.004
+   C_minus_B: +0.0258 [+0.0032, +0.0504] p=0.018
+   C_minus_A: +0.0041 [-0.0137, +0.0198] p=0.314
+   sign-flip p, A - B (secondary): 0.063
+   secondary Y2: n=6 C=0.0561 A=0.0397 B=0.0436 AB=0.0408 | A-B -0.0038 [-0.0132, +0.0041] p=0.799
+   secondary Y3: n=6 C=0.0160 A=0.0142 B=0.0163 AB=0.0162 | A-B -0.0021 [-0.0111, +0.0060] p=0.648
+   secondary Y4: n=6 C=0.0097 A=0.0064 B=0.0057 AB=0.0058 | A-B +0.0007 [-0.0043, +0.0048] p=0.374
+   secondary lower cut: n=6 C=0.0870 A=0.0829 B=0.0612 AB=0.0577 | A-B +0.0217 [+0.0035, +0.0384] p=0.004
+   secondary weighted: n=6 C=0.0864 A=0.0838 B=0.0627 AB=0.0477; S1 {'reached': 6, 'missed': 0, 'auc_A': None, 'auc_B': None}
+pit P1 entrants=16 n=9 C=0.0399 A=0.0378 B=0.0429 AB=0.0407
+   A_minus_B: -0.0051 [-0.0092, -0.0010] p=0.994
+   C_minus_B: -0.0030 [-0.0141, +0.0070] p=0.705
+   C_minus_A: +0.0021 [-0.0059, +0.0102] p=0.317
+   sign-flip p, A - B (secondary): 0.973
+   secondary P2: n=9 C=0.9481 A=0.9766 B=0.9645 AB=0.9716 | A-B +0.0121 [-0.0175, +0.0416] p=0.209
+   secondary P3: n=9 C=0.0070 A=0.0067 B=0.0070 AB=0.0070 | A-B -0.0003 [-0.0008, +0.0001] p=0.920
+   secondary lower cut: n=10 C=0.0448 A=0.0397 B=0.0439 AB=0.0416 | A-B -0.0042 [-0.0085, -0.0000] p=0.974
+   secondary weighted: n=9 C=0.0386 A=0.0388 B=0.0438 AB=0.0420; S1 {'reached': 9, 'missed': 7, 'auc_A': 0.47619047619047616, 'auc_B': 0.5396825396825397}
+== MLB + AAA (PREREG_layer2 §6) ==
+bat Y1 entrants=10 n=8 C=0.1333 A=0.1311 B=0.1137
+   A_minus_B: +0.0174 [+0.0038, +0.0315] p=0.010
+   C_minus_B: +0.0196 [+0.0012, +0.0404] p=0.033
+   C_minus_A: +0.0022 [-0.0058, +0.0103] p=0.279
+   sign-flip p, A - B (secondary): 0.032
+   secondary Y2: n=8 C=0.0689 A=0.0472 B=0.0497 | A-B -0.0026 [-0.0109, +0.0042] p=0.744
+   secondary Y3: n=8 C=0.0211 A=0.0247 B=0.0150 | A-B +0.0097 [+0.0024, +0.0167] p=0.001
+   secondary Y4: n=8 C=0.0123 A=0.0126 B=0.0092 | A-B +0.0034 [-0.0011, +0.0071] p=0.043
+   AAA-only: {'n': 2, 'C': 0.28147632322236027, 'A': 0.28772930178644684, 'B': 0.2761653315766189, 'A_shrunk': 0.28528399899612167, 'B_shrunk': 0.27671592021569646, 'C_minus_B': {'diff': 0.005310991645741392, 'lo': -0.016053082179297684, 'hi': 0.026675065470780468}} test (a) due: False
+   both-defined: {'n': 6, 'sensitivity': {'diff': -0.0019113689071456792, 'lo': -0.011309848120925059, 'hi': 0.00452197560136593}, 'D': -0.0016962691071656562, 'lo': -0.010514514994057533, 'hi': 0.008570200456726768, 'margin': 0.0031, 'test_b_due': False, 'reading': 'not tested (n < 10)'}
+pit P1 entrants=21 n=13 C=0.0341 A=0.0334 B=0.0351
+   A_minus_B: -0.0017 [-0.0072, +0.0038] p=0.737
+   C_minus_B: -0.0010 [-0.0071, +0.0053] p=0.609
+   C_minus_A: +0.0007 [-0.0047, +0.0059] p=0.401
+   sign-flip p, A - B (secondary): 0.721
+   secondary P2: n=13 C=0.9238 A=0.9599 B=0.9408 | A-B +0.0191 [-0.0144, +0.0487] p=0.122
+   secondary P3: n=13 C=0.0080 A=0.0080 B=0.0080 | A-B -0.0000 [-0.0004, +0.0003] p=0.588
+   AAA-only: {'n': 4, 'C': 0.020763401468408393, 'A': 0.01697325085430657, 'B': 0.020221956507182948, 'A_shrunk': 0.0179204511222633, 'B_shrunk': 0.02045444220389087, 'C_minus_B': {'diff': 0.000541444961225445, 'lo': -0.008128617235139496, 'hi': 0.013064957559177439}} test (a) due: False
+   both-defined: {'n': 9, 'sensitivity': {'diff': -0.0012933252277122697, 'lo': -0.006462696057031538, 'hi': 0.003393448522789413}, 'D': -0.001164414828226146, 'lo': -0.006082299307653233, 'hi': 0.0035342168519994456, 'margin': 0.0005, 'test_b_due': False, 'reading': 'not tested (n < 10)'}
+VERDICT H1/H2 (Holm and floor): {'H1': 'supported', 'H2': 'not supported'} p={'H1': 0.0035, 'H2': 0.994}
